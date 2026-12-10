@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+  // Supabase Auth falls back to this Site URL with the outcome in the query or fragment
+  // (for example an expired confirmation link). Send those visitors to the email-confirmed
+  // page without carrying any token or code along.
+  (function () {
+    var raw = (location.search || '') + '&' + (location.hash || '').replace(/^#/, '');
+    if (/(^|[?&])(error|error_code)=/.test(raw)) { location.replace('email-confirmed.html?status=error'); }
+    else if (/(^|[?&])(access_token|type=signup|type=email|code)=/.test(raw)) { location.replace('email-confirmed.html'); }
+  })();
+</script>
 <title>Tabba - Guitar & Bass Tab Editor</title>
 <meta name="description" content="Write, hear and practice guitar, 7/8-string and bass tabs with built-in playback and metronome. Free, ad-free, and your tabs stay on your device." />
 <meta name="theme-color" content="#3b6ea5" />
@@ -417,7 +427,7 @@
           <div class="gcard hov reveal">
             <span class="icon"><span class="material-symbols-outlined">security</span></span>
             <h3>Your Data Stays Yours</h3>
-            <p>No accounts or analytics. Your tabs stay on your device, and you can back up your library anytime.</p>
+            <p>No analytics and no account needed. Your tabs stay on your device, you can back up your library anytime, and with Pro you can sign in to sync them across your Android devices.</p>
           </div>
         </div>
       </div>
@@ -433,7 +443,7 @@
         <div class="compare">
           <div class="gcard plan reveal">
             <h3>Free</h3>
-            <p class="sub">Everything you need to write, practice and share. No ads, no account.</p>
+            <p class="sub">Everything you need to write, practice and share. No ads, no account needed.</p>
             <ul>
               <li><span class="material-symbols-outlined">check_circle</span><span>Fretboard, chord and piano input</span></li>
               <li><span class="material-symbols-outlined">check_circle</span><span>Multi-track songs: up to 3 guitars and a bass</span></li>
@@ -510,7 +520,7 @@
         </a>
       </div>
       © <a href="index.html">Tabba</a> · <a href="https://zabbalabs.com" target="_blank" rel="noopener">Zabba Labs</a> · since 2026 · All rights reserved.<br />
-      <a href="privacy.html">Privacy Policy</a> · <a href="mailto:zbcdevo@gmail.com">Contact Us</a> · <a href="https://buymeacoffee.com/zabbalabs" target="_blank" rel="noopener">Buy us a coffee</a>
+      <a href="privacy.html">Privacy Policy</a> · <a href="delete-account.html">Delete your account</a> · <a href="mailto:zbcdevo@gmail.com">Contact Us</a> · <a href="https://buymeacoffee.com/zabbalabs" target="_blank" rel="noopener">Buy us a coffee</a>
     </div>
   </footer>
 
