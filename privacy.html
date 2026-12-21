@@ -74,87 +74,147 @@
 
     <div class="card">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: November 6, 2026</p>
+      <p class="updated">Last updated: December 10, 2026</p>
 
       <p>Tabba ("the app") is developed by Zabba Labs. This policy explains what data
-      the app collects and how it is handled.</p>
+      the app collects and how it's handled.</p>
 
       <h2>Summary</h2>
-      <p>Tabba still has no user accounts, no advertising SDK, and no analytics.
-      Your tabs, settings, and preferences are stored only on your device, exactly
-      as before. The one addition is optional push notifications on Android, which
-      is covered below — everything else about the app remains fully offline.</p>
+      <p>Most of Tabba works fully offline, with your tabs, settings, and preferences
+      stored on your device. Three features involve a backend, and each is optional:
+      push notifications, creating an account, and cloud sync of your tabs for Tabba Pro
+      accounts (all Android only). Tabba has no advertising SDK and does not sell or share
+      your data.</p>
 
-      <h2>Data Storage</h2>
-      <p>All tabs, settings, and preferences created in Tabba are stored
-      <strong>only on your device</strong> in local storage. This data:</p>
+      <h2>Data storage (on your device, and in the cloud with Pro sync)</h2>
+      <p>All tabs you create in Tabba are stored <strong>on your device</strong>, using
+      your browser's/device's local storage, whether or not you ever create an account.
+      Tabba works fully offline. Without a signed-in Pro account, this data:</p>
       <ul>
-        <li>Is never transmitted over the internet</li>
-        <li>Is never sent to Zabba Labs or third parties</li>
-        <li>Is never used for tracking or advertising</li>
-        <li>Can be deleted anytime by clearing app data or uninstalling</li>
+        <li>Is not transmitted over the internet by the app itself</li>
+        <li>Is not sent to Zabba Labs or any third party</li>
+        <li>Is never used for advertising or tracking</li>
+        <li>Can be deleted at any time by clearing the app's data or uninstalling it</li>
+      </ul>
+      <p>If you sign in with a Pro account on Android, the tabs linked to your account
+      are also stored in the cloud so they can sync across your devices (see "Cloud sync" below). Signing out or
+      deleting your account never removes the tabs on your device.</p>
+
+      <h2>Cloud sync (Pro, optional)</h2>
+      <p>Cloud sync is part of Tabba Pro, needs an account, and is available on Android
+      only. While you are signed in with a Pro account, Tabba uploads the tabs linked to
+      your account to our backend (Supabase) so they back up and stay the same on your Android devices. What
+      is stored for each tab:</p>
+      <ul>
+        <li>The tab's content: its name, notes, tags, tempo, tracks and notes, and other
+        tab settings</li>
+        <li>A random Sync Id the app generates to identify the tab</li>
+        <li>Timestamps, and a marker when a tab is deleted so the deletion reaches your
+        other devices</li>
+      </ul>
+      <p>Your cloud tabs are private to your account: only you, signed in, can read
+      them. They are kept if your Pro entitlement lapses (syncing pauses, and nothing is
+      deleted), and they are removed immediately when you delete your account. Copies can
+      stay in backups for up to 30 days (see "Deleting your account"). Your tabs on your
+      device stay on your device after you sign out or delete your account. Tabs you keep
+      only on your device are not uploaded unless you choose to upload them when you
+      sign in or from Profile.</p>
+
+      <h2>Push notifications (Android only)</h2>
+      <p>Notifications are off until you turn them on. If you choose to enable them, Tabba
+      registers your device with our backend (Supabase). A registration holds your Firebase
+      Cloud Messaging (FCM) token, the platform (Android), the app version, the time the
+      device was last seen and your chosen notification types, so we can deliver app-update and
+      promotional notifications. The token isn't linked to anything else unless you also
+      create an account. If you turn every notification type off, or take away the
+      notification permission in your phone's settings, Tabba deletes the registration
+      from our backend the next time it can reach it.</p>
+
+      <h2>Accounts (Android only, optional)</h2>
+      <p>Creating an account is entirely optional — nothing in Tabba requires one. If you
+      create an account (email/password or Google sign-in), we collect and store:</p>
+      <ul>
+        <li>Your email address (for login and account-related emails)</li>
+        <li>A username you choose</li>
+        <li>An avatar — either a photo you upload, a pattern generated from your account
+        ID, or none at all (the default)</li>
+        <li>Country, main instrument, and a short bio, if you choose to add them — none
+        are required</li>
+        <li>Whether your Google Play purchase of Tabba Pro is currently valid (so Pro can
+        be recognized on another device and cloud sync can be turned on), re-checked once
+        a day</li>
+      </ul>
+      <p>Every profile field above is private to your own account by default. None of
+      this is used for advertising. Having an account does not upload your tabs: only
+      Pro cloud sync does (see "Cloud sync" above).</p>
+
+      <h2>Services we use</h2>
+      <ul>
+        <li><strong>Supabase</strong> hosts our backend: notification registrations,
+        accounts and profiles, and the cloud tabs of Pro accounts.</li>
+        <li><strong>Google Firebase Cloud Messaging</strong> delivers notifications.</li>
+        <li><strong>Resend</strong> sends account emails (sign-up confirmation, welcome,
+        and password reset).</li>
+        <li><strong>jsDelivr</strong>, a public content network, serves the sound library
+        Tabba's audio engine loads when the app starts. The instrument sounds for Pro
+        tones come from the open-source MIDI.js soundfont collection hosted on GitHub
+        Pages, and are downloaded when you use them. Like any website, these services see
+        your IP address when the files download. Tabba sends them nothing else.</li>
       </ul>
 
-      <h2>Push Notifications (Android)</h2>
-      <p>On Android, Tabba can send you push notifications about app updates, tips,
-      and occasional promotions. This is entirely optional and does not require an
-      account of any kind:</p>
-      <ul>
-        <li>If you allow notifications, your device is given an anonymous push token
-        (via Google Firebase Cloud Messaging) that we store, along with your app
-        version and platform, so we know where to deliver a notification. This
-        token is not linked to your name, email, or any other personal information.</li>
-        <li>You control this from <strong>Settings &gt; Notifications</strong>, with
-        separate switches for app updates/tips and promotions, and from your
-        device's system notification settings at any time.</li>
-        <li>Notifications shown in the app's bell icon are kept only on your device,
-        and are deleted the moment you read them — Tabba does not keep a history of
-        past notifications anywhere.</li>
-        <li>Delivering a notification requires sharing your device's push token with
-        Google (Firebase Cloud Messaging), which acts purely as the delivery
-        mechanism. Google's handling of this data is covered by its own
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</li>
-        <li>This feature is Android-only. The web version of Tabba does not use
-        push notifications and has no backend of any kind.</li>
-      </ul>
-
-      <h2>This Website</h2>
-      <p>The Tabba website (tabba.zabbalabs.com) sets no cookies and uses no analytics or
-      tracking scripts. If you arrive from one of our social media profiles, a short
-      source label (such as "instagram") in the link is passed along to the Google Play
-      Store link so we can see which channels help people find the app. It is not stored
-      on the website. The optional feedback form is hosted by Google Forms and is covered
-      by Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>.
-      The site is hosted on GitHub Pages.</p>
-      <h2>Exported Files</h2>
-      <p>Tabba lets you export tabs as plain text, <code>.tabba</code> files, or full library backups.
-      These files save directly to your device or system share sheet. Tabba does not upload exported files anywhere.</p>
+      <h2>Data you export</h2>
+      <p>Tabba lets you manually export your tabs (as <code>.txt</code> or
+      <code>.tabba</code> files) or back up your entire library
+      (<code>.tabba</code> backup file). These files are saved to your device or
+      shared via your device's native share sheet. Tabba does not upload them
+      anywhere. What you do with an exported file (like sharing it yourself) is
+      outside the app's control.</p>
 
       <h2>Permissions</h2>
-      <p>Tabba does not request permissions for contacts, location, camera, or microphone.
-      Audio playback uses the Web Audio API on your device. On Android, Tabba will ask for
-      the notification permission if you choose to enable push notifications (see above).</p>
+      <p>Tabba does not request access to contacts, location, or microphone. It
+      requests camera/photo-library access only if you choose to upload an avatar photo,
+      and notification permission only if you opt into push notifications — both are
+      skippable, and declining either leaves the rest of the app working normally.</p>
 
-      <h2>In-app Purchases</h2>
-      <p>If you unlock Tabba Pro through Google Play Billing, Google processes the transaction. Tabba never sees or stores your payment details.</p>
+      <h2>In-app purchases (Tabba Pro)</h2>
+      <p>If you unlock Tabba Pro via Google Play Billing, Google handles the
+      transaction. Tabba never sees or stores your payment details. The unlock
+      state is stored locally on your device, and — if you're logged in — the
+      fact that your purchase is valid is also recorded against your account (see
+      "Accounts" above) so Pro can be recognized on another device and cloud sync can
+      be turned on.</p>
 
-      <h2>Children's Privacy</h2>
-      <p>Tabba does not knowingly collect personal information from anyone, including
-      children. The anonymous device token described above is not personal information
-      and is not used for tracking or advertising.</p>
+      <h2>Deleting your account</h2>
+      <p>You can permanently delete your account from Profile → Delete Account at any
+      time. This immediately removes your account, profile, avatar, your cloud tabs, and
+      the link between your device and your account from our systems — it is not queued
+      or delayed. The one exception: copies can stay in backups for up to 30 days, in
+      our database provider's own infrastructure-level backups and in a nightly backup of
+      our database that we keep for 30 days, until those backups rotate out. Deleting
+      your account never touches your tabs on your device or your device's offline Pro
+      unlock: your account's tabs simply become tabs that stay on your device only.</p>
+      <p>Can't use the app? See <a href="delete-account.html">how to delete your account</a>
+      by email, and what is deleted and kept.</p>
 
-      <h2>Changes to Policy</h2>
-      <p>Any updates to this policy will be posted here with a new date.</p>
+      <h2>Children's privacy</h2>
+      <p>Tabba does not knowingly collect information from children. Account creation is
+      optional and not targeted at children.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If this policy changes, the update will be reflected here with a new
+      "last updated" date. Continued use of the app after a change constitutes
+      acceptance of the updated policy.</p>
 
       <h2>Contact</h2>
-      <p>Questions about this policy: <a href="mailto:zbcdevo@gmail.com">zbcdevo@gmail.com</a></p>
+      <p>Questions about this policy, or to request your data be deleted:
+      <a href="mailto:zbcdevo@gmail.com">zbcdevo@gmail.com</a></p>
     </div>
 
     <hr class="divider" />
 
     <footer>
       © <a href="index.html">Tabba</a> · <a href="https://zabbalabs.com" target="_blank" rel="noopener">Zabba Labs</a> · since 2026 · All rights reserved.<br />
-      <a href="index.html">Back to Tabba home</a> · <a href="mailto:zbcdevo@gmail.com">Contact Us</a>
+      <a href="index.html">Back to Tabba home</a> · <a href="delete-account.html">Delete your account</a> · <a href="mailto:zbcdevo@gmail.com">Contact Us</a>
     </footer>
   </div>
 </body>
