@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+  // Visitors arriving from a sign-up confirmation link (or an expired one) are sent to the
+  // email-confirmed page, without carrying anything from the URL along.
+  (function () {
+    var raw = (location.search || '') + '&' + (location.hash || '').replace(/^#/, '');
+    if (/(^|[?&])(error|error_code)=/.test(raw)) { location.replace('email-confirmed.html?status=error'); }
+    else if (/(^|[?&])(access_token|code)=|(^|[?&])type=(signup|email)/.test(raw)) { location.replace('email-confirmed.html'); }
+  })();
+</script>
 <title>Tabba - Guitar & Bass Tab Editor</title>
 <meta name="description" content="Write, hear and practice guitar, 7/8-string and bass tabs with built-in playback and metronome. Free, ad-free, and your tabs stay on your device." />
 <meta name="theme-color" content="#3b6ea5" />
@@ -510,7 +519,7 @@
         </a>
       </div>
       © <a href="index.html">Tabba</a> · <a href="https://zabbalabs.com" target="_blank" rel="noopener">Zabba Labs</a> · since 2026 · All rights reserved.<br />
-      <a href="privacy.html">Privacy Policy</a> · <a href="mailto:zbcdevo@gmail.com">Contact Us</a> · <a href="https://buymeacoffee.com/zabbalabs" target="_blank" rel="noopener">Buy us a coffee</a>
+      <a href="privacy.html">Privacy Policy</a> · <a href="delete-account.html">Delete your account</a> · <a href="mailto:zbcdevo@gmail.com">Contact Us</a> · <a href="https://buymeacoffee.com/zabbalabs" target="_blank" rel="noopener">Buy us a coffee</a>
     </div>
   </footer>
 
